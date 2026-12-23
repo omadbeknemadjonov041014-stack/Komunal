@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kommunal hamyon</title>
+<style>
+:root{color-scheme:light;--bg:#eef3f6;--card:#fff;--ink:#102a3a;--mute:#5a707e;--line:#d5e0e6;--elektr:#f2b100;--suv:#1e8fd5;--gaz:#e8603c;--main:#0e4d5c;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1a22;--card:#142731;--ink:#e6f1f5;--mute:#93aab7;--line:#25404d;--main:#16697a}}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);padding:env(safe-area-inset-top) 0 100px}
+main{max-width:480px;margin:auto;padding:16px}
+.hero{background:var(--main);color:var(--on);border-radius:28px;padding:24px}
+.hero b{display:block;font-size:2.4rem;margin:6px 0 12px;font-variant-numeric:tabular-nums}
+h2{font-size:1.1rem;margin:22px 0 10px}
+.tanks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tank{position:relative;height:170px;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:40px 40px 18px 18px;color:var(--ink);font:inherit;cursor:pointer}
+.tank i{position:absolute;left:-50%;width:200%;height:200%;top:100%;background:var(--c);opacity:.4;border-radius:43%;animation:spin 7s linear infinite;transition:top 1s}
+.tank span{position:relative;display:block;font-size:.85rem;font-weight:600}
+.tank[aria-pressed=true]{border-color:var(--c);box-shadow:0 0 0 3px var(--c)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.panel{background:var(--card);border-radius:20px;padding:16px;margin-top:12px}
+input,select,.btn{font:inherit;width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.btn{background:var(--main);color:var(--on);border:0;font-weight:600;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+p,li{color:var(--mute);line-height:1.6}
+li{list-style:none;border-bottom:1px solid var(--line);padding:8px 0}ul{padding:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.menu{position:relative;display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:448px}
+.menu button{position:relative;background:none;border:0;color:var(--mute);font:inherit;font-size:.8rem;padding:6px;cursor:pointer;transition:color .3s}
+.menu button em{display:block;font-style:normal;font-size:1.3rem;transition:transform .35s cubic-bezier(.3,2,.5,1)}
+.menu button.on{color:var(--on)}.menu button.on em{transform:translateY(-3px) scale(1.2)}
+#pill{position:absolute;top:0;bottom:0;left:0;width:25%;background:var(--main);border-radius:16px;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+section{display:none}section.on{display:block;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+#toast{position:fixed;left:16px;right:16px;bottom:100px;max-width:448px;margin:auto;background:var(--ink);color:var(--bg);padding:12px;border-radius:12px;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body{background:radial-gradient(at 0 0,#7b5cff33,transparent 50%),radial-gradient(at 100% 30%,#00d4b833,transparent 50%),radial-gradient(at 30% 100%,#ff5fa233,transparent 50%),var(--bg);background-attachment:fixed;min-height:100vh}
+.hero,.card3d div{background:linear-gradient(120deg,#0e4d5c,#5b3fd6,#c2367a,#0b7f8c);background-size:300% 300%;animation:flow 9s ease infinite}
+.hero{position:relative;overflow:hidden;box-shadow:0 18px 40px #5b3fd655}
+.hero:before,.hero:after{content:"";position:absolute;width:140px;height:140px;border-radius:50%;background:#ffffff22;right:-30px;top:-50px;animation:float 6s ease-in-out infinite}
+.hero:after{width:90px;height:90px;right:80px;top:80px;animation-delay:-3s}
+@keyframes flow{50%{background-position:100% 100%}}
+@keyframes float{50%{transform:translate(-25px,20px) scale(1.2)}}
+.tank i+i{animation:spin 11s linear infinite reverse;border-radius:40%;opacity:.3}
+.btn,#pill{background:linear-gradient(100deg,#0e7c8c,#6b46e5,#c2367a,#0e7c8c);background-size:300% 100%;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.card3d{perspective:900px;height:190px;margin-bottom:12px}
+.card3d>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.card3d.flip>span{transform:rotateY(180deg)}
+.card3d div{position:absolute;inset:0;border-radius:20px;color:#fff;padding:22px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.card3d div+div{transform:rotateY(180deg)}
+.card3d b{font-size:1.3rem;letter-spacing:2px}
+.coin{position:fixed;left:50%;top:50%;font-size:1.6rem;pointer-events:none;z-index:9}
+.bars{display:flex;gap:8px;height:110px;align-items:flex-end;margin-top:10px}
+.bars div{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(#6b46e5,#0e7c8c);animation:grow .8s cubic-bezier(.3,1.4,.5,1) both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;color:var(--mute)}.row b{color:var(--ink);text-align:right}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">Qolgan pul<b id="left"></b><span id="paid"></span></div>
+
+<section class="on">
+  <h2>Xizmatlar</h2>
+  <div class="tanks" id="tanks"></div>
+  <div class="panel">
+    <select id="region" aria-label="Hudud"><option value="">Hududni tanlang</option></select>
+    <select id="district" aria-label="Tuman"></select>
+    <input id="acc" inputmode="numeric" maxlength="14" placeholder="Shaxsiy hisob (ID) raqami">
+    <button class="btn" id="connect">Ulanish</button>
+    <div id="data" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <p id="info"></p>
+    <input id="used" type="number" min="0" inputmode="decimal" placeholder="Sarflangan miqdor">
+    <button class="btn" id="spend">Sarfni hisoblash</button>
+    <input id="price" type="number" min="0" inputmode="decimal" placeholder="Yangi tarif (1 birlik narxi)">
+    <button class="btn" id="setPrice">Tarifni saqlash</button>
+  </div>
+</section>
+
+<section>
+  <h2>Pul toʻlash (sinov rejimi)</h2>
+  <div class="panel">
+    <select id="who"></select>
+    <input id="sum" type="number" min="1000" inputmode="numeric" placeholder="Summa, soʻm">
+    <button class="btn" id="pay">Toʻlash</button>
+    <p>Bu namoyish: kartadan haqiqiy pul yechilmaydi.</p>
+  </div>
+  <h2>Tarix</h2><ul id="log"></ul>
+</section>
+
+<section>
+  <h2>Karta</h2>
+  <div class="panel">
+    <div class="card3d" id="card"><span>
+      <div>Kommunal hamyon<b id="vNum">•••• •••• •••• ••••</b><small>Raqam</small></div>
+      <div>Amal qilish muddati<b id="vExp">OO/YY</b><small>Sinov kartasi</small></div>
+    </span></div>
+    <p id="cardInfo"></p>
+    <input id="num" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="Karta raqami (16 ta raqam)">
+    <input id="exp" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Muddati: OO/YY">
+    <p>Sinov rejimi: haqiqiy karta raqamini kiritmang. Toʻliq raqam saqlanmaydi.</p>
+    <button class="btn" id="link">Kartani ulash</button>
+  </div>
+</section>
+
+<section>
+  <h2>Yangi xizmat qoʻshish</h2>
+  <div class="panel">
+    <input id="name" maxlength="20" placeholder="Nomi, masalan: Internet">
+    <input id="unit" maxlength="8" placeholder="Birligi, masalan: oy">
+    <input id="rate" type="number" min="0" inputmode="decimal" placeholder="1 birlik narxi, soʻm">
+    <button class="btn" id="add">Xizmatni qoʻshish</button>
+  </div>
+</section>
+</main>
+
+<div id="toast" role="status"></div>
+<nav><div class="menu"><div id="pill"></div>
+<button class="on"><em>🏠</em>Asosiy</button>
+<button><em>💸</em>Toʻlov</button>
+<button><em>💳</em>Karta</button>
+<button><em>➕</em>Qoʻshish</button>
+</div></nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='kommunal-v1';
+// Tariflar namuna uchun; o‘z tarifingizni kiriting
+let S={sel:0,card:'',log:[],items:[
+ {name:'Elektr',unit:'kVt·soat',rate:600,bal:0,paid:0,c:'var(--elektr)'},
+ {name:'Suv',unit:'m³',rate:2000,bal:0,paid:0,c:'var(--suv)'},
+ {name:'Gaz',unit:'m³',rate:1000,bal:0,paid:0,c:'var(--gaz)'}]};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const som=n=>Math.round(n).toLocaleString('ru-RU')+' soʻm';
+const el=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e};
+function toast(t){const b=$('toast');b.textContent=t;b.style.opacity=1;clearTimeout(b.t);b.t=setTimeout(()=>b.style.opacity=0,2200)}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let shown=0,frame;
+function count(to){cancelAnimationFrame(frame);const from=shown,t0=performance.now();
+ const step=t=>{const k=calm?1:Math.max(0,Math.min(1,(t-t0)/900));shown=from+(to-from)*(1-(1-k)**3);$('left').textContent=som(shown);if(k<1)frame=requestAnimationFrame(step)};step(t0)}
+function coins(){if(calm)return;for(let i=0;i<18;i++){const c=el('span',i%3?'🪙':'✨');c.className='coin';document.body.append(c);const a=i*.35;c.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*170}px,${Math.sin(a)*240}px) rotate(540deg)`,opacity:0}],{duration:900+i*30,easing:'cubic-bezier(.2,.8,.4,1)'}).onfinish=()=>c.remove()}}
+function draw(){
+ count(S.items.reduce((a,x)=>a+x.bal,0));
+ $('paid').textContent='Jami solingan: '+som(S.items.reduce((a,x)=>a+x.paid,0));
+ const box=$('tanks');
+ S.items.forEach((x,i)=>{
+  let t=box.children[i];
+  if(!t){t=el('button','');t.className='tank';t.append(el('i',''),el('i',''),el('span',x.name),el('span',''));t.onclick=()=>{S.sel=i;draw()};box.append(t);$('who').add(new Option(x.name,i))}
+  t.style.setProperty('--c',x.c);t.setAttribute('aria-pressed',i===S.sel);
+  const level=x.paid?Math.min(1,Math.max(0,x.bal/x.paid)):x.bal>0?.7:0;
+  setTimeout(()=>t.querySelectorAll('i').forEach((w,k)=>w.style.top=(100-level*85+k*4)+'%'),50);
+  t.lastChild.textContent=som(x.bal);
+ });
+ const x=S.items[S.sel];
+ $('info').textContent=`${x.name}: ${som(x.rate)} / ${x.unit}. Solingan: ${som(x.paid)}. `+(x.bal<0?'Qarz bor!':x.bal<x.rate*10?'Balans kam, toʻldiring.':'Balans yetarli.');
+ $('vNum').textContent=S.card?'•••• •••• •••• '+S.card:'•••• •••• •••• ••••';$('vExp').textContent=S.exp||'OO/YY';
+ $('cardInfo').textContent=S.card?'Ulangan karta: •••• '+S.card:'Karta ulanmagan.';
+ $('log').replaceChildren(...S.log.map(t=>el('li',t)));
+ showData();
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+const note=t=>{S.log.unshift(new Date().toLocaleDateString('ru-RU')+': '+t);S.log=S.log.slice(0,30);toast(t)};
+$('spend').onclick=()=>{const n=+$('used').value,x=S.items[S.sel];if(!(n>0))return toast('Miqdorni kiriting');x.bal-=n*x.rate;note(`${x.name}: ${n} ${x.unit} sarflandi`);$('used').value='';draw()};
+$('setPrice').onclick=()=>{const n=+$('price').value;if(!(n>0))return toast('Narxni kiriting');S.items[S.sel].rate=n;$('price').value='';toast('Tarif saqlandi');draw()};
+$('pay').onclick=()=>{const n=+$('sum').value,x=S.items[$('who').value];if(!S.card)return toast('Avval kartani ulang');if(!(n>=1000))return toast('Kamida 1000 soʻm kiriting');x.bal+=n;x.paid+=n;note(`${x.name}: ${som(n)} toʻlandi (sinov)`);coins();$('sum').value='';draw()};
+$('num').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})(?=.)/g,'$1 ');$('vNum').textContent=e.target.value||'•••• •••• •••• ••••'};
+$('exp').oninput=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,4);e.target.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;$('vExp').textContent=e.target.value||'OO/YY'};
+$('exp').onfocus=()=>$('card').classList.add('flip');
+$('exp').onblur=()=>$('card').classList.remove('flip');
+$('link').onclick=()=>{
+ const n=$('num').value.replace(/\D/g,''),m=$('exp').value.match(/^(\d\d)\/(\d\d)$/);
+ if(n.length!==16)return toast('16 ta raqamni toʻliq kiriting');
+ if(!m||+m[1]<1||+m[1]>12||new Date(2000+ +m[2],+m[1])<=new Date())return toast('Muddat notoʻgʻri yoki tugagan');
+ S.card=n.slice(-4);S.exp=m[0];
+ $('num').value=$('exp').value='';toast('Karta ulandi');draw()};
+$('add').onclick=()=>{const name=$('name').value.trim(),unit=$('unit').value.trim(),rate=+$('rate').value;if(!name||!unit||!(rate>0))return toast('Hamma maydonni toʻldiring');S.items.push({name,unit,rate,bal:0,paid:0,c:`hsl(${S.items.length*67%360} 55% 50%)`});$('name').value=$('unit').value=$('rate').value='';toast('Xizmat qoʻshildi');draw()};
+const D={"Toshkent shahri": "Bektemir,Chilonzor,Mirobod,Mirzo Ulugʻbek,Olmazor,Sergeli,Shayxontohur,Uchtepa,Yakkasaroy,Yangihayot,Yashnobod,Yunusobod", "Toshkent viloyati": "Bekobod,Boʻka,Boʻstonliq,Chinoz,Ohangaron,Oqqoʻrgʻon,Oʻrta Chirchiq,Parkent,Piskent,Qibray,Quyi Chirchiq,Yangiyoʻl,Yuqori Chirchiq,Zangiota,Toshkent tumani", "Andijon": "Andijon,Asaka,Baliqchi,Boʻston,Buloqboshi,Izboskan,Jalaquduq,Marhamat,Oltinkoʻl,Paxtaobod,Qoʻrgʻontepa,Shahrixon,Ulugʻnor,Xoʻjaobod", "Buxoro": "Buxoro,Gʻijduvon,Jondor,Kogon,Olot,Peshku,Qorakoʻl,Qorovulbozor,Romitan,Shofirkon,Vobkent", "Fargʻona": "Bagʻdod,Beshariq,Buvayda,Dangʻara,Fargʻona,Furqat,Oltiariq,Oʻzbekiston,Qoʻshtepa,Quva,Rishton,Soʻx,Toshloq,Uchkoʻprik,Yozyovon", "Jizzax": "Arnasoy,Baxmal,Doʻstlik,Forish,Gʻallaorol,Mirzachoʻl,Paxtakor,Sharof Rashidov,Yangiobod,Zafarobod,Zarbdor,Zomin", "Xorazm": "Bogʻot,Gurlan,Hazorasp,Qoʻshkoʻpir,Shovot,Tuproqqalʼa,Urganch,Xiva,Xonqa,Yangiariq,Yangibozor", "Namangan": "Chortoq,Chust,Kosonsoy,Mingbuloq,Namangan,Norin,Pop,Toʻraqoʻrgʻon,Uchqoʻrgʻon,Uychi,Yangiqoʻrgʻon", "Navoiy": "Karmana,Konimex,Navbahor,Nurota,Qiziltepa,Tomdi,Uchquduq,Xatirchi", "Qashqadaryo": "Chiroqchi,Dehqonobod,Gʻuzor,Kasbi,Kitob,Koson,Koʻkdala,Mirishkor,Muborak,Nishon,Qamashi,Qarshi,Shahrisabz,Yakkabogʻ", "Qoraqalpogʻiston": "Amudaryo,Beruniy,Boʻzatov,Chimboy,Ellikqalʼa,Kegeyli,Moʻynoq,Nukus,Qanlikoʻl,Qoʻngʻirot,Qoraoʻzak,Shumanay,Taxiatosh,Taxtakoʻpir,Toʻrtkoʻl,Xoʻjayli", "Samarqand": "Bulungʻur,Ishtixon,Jomboy,Kattaqoʻrgʻon,Narpay,Nurobod,Oqdaryo,Pastdargʻom,Paxtachi,Payariq,Qoʻshrabot,Samarqand,Toyloq,Urgut", "Sirdaryo": "Boyovut,Guliston,Mirzaobod,Oqoltin,Sardoba,Sayxunobod,Sirdaryo,Xovos", "Surxondaryo": "Angor,Bandixon,Boysun,Denov,Jarqoʻrgʻon,Muzrabot,Oltinsoy,Qiziriq,Qumqoʻrgʻon,Sariosiyo,Sherobod,Shoʻrchi,Termiz,Uzun"};
+Object.keys(D).forEach(r=>$('region').add(new Option(r,r)));
+function fill(sel=''){const l=D[$('region').value];$('district').replaceChildren(new Option('Tumanni tanlang',''),...(l?l.split(',').map(t=>new Option(t,t)):[]));$('district').value=sel}
+$('region').onchange=()=>fill();fill();
+// Rasmiy API olgach, o‘z serveringiz manzilini shu yerga yozing
+const API_URL='';
+let last='';
+function showData(){
+ const x=S.items[S.sel],key=S.sel+JSON.stringify(x.acc||'');
+ if(key===last)return;last=key;
+ $('region').value=x.acc?.region||'';$('acc').value=x.acc?.id||'';fill(x.acc?.district||'');
+ const box=$('data');box.replaceChildren();if(!x.acc)return;
+ const d=x.info||{};
+ const money=v=>v==null?'—':Number(v).toLocaleString('ru-RU',{minimumFractionDigits:2})+' soʻm';
+ [['F.I.Sh.',d.name],['Manzil',d.address],['Oldindan toʻlov',money(d.prepaid)],['Oxirgi toʻlov',d.lastPay==null?'—':money(d.lastPay)+', '+d.lastPayDate],['Tarif',d.tariff],['Oʻtish sanasi',d.readingDate],['Oʻtish belgisi',d.reading]]
+  .forEach(([k,v])=>{const r=el('div','');r.className='row';r.append(el('span',k),el('b',v??'—'));box.append(r)});
+ if(!x.info)box.append(el('p','Bazaga hali ulanmagan, shuning uchun maʼlumot yoʻq.'));
+}
+$('connect').onclick=async()=>{const region=$('region').value,district=$('district').value,id=$('acc').value.trim();
+ if(!region||!district)return toast('Hudud va tumanni tanlang');if(!/^\d{6,14}$/.test(id))return toast('ID 6–14 ta raqam boʻlsin');
+ const x=S.items[S.sel];x.acc={region,district,id};delete x.info;x.bal=0;last='';draw();
+ if(!API_URL)return toast('Baza ulanmagan');
+ try{const r=await fetch(API_URL+'?'+new URLSearchParams({service:x.name,region,district,account:id}));if(!r.ok)throw 0;
+  const d=await r.json();if(!Number.isFinite(d.prepaid))throw 0;
+  x.info=d;x.bal=d.prepaid;if(d.tariff>0)x.rate=d.tariff;last='';toast('Maʼlumot yuklandi');draw()}
+ catch(e){toast('Maʼlumot olinmadi. Qayta urinib koʻring')}};
+const tabs=document.querySelectorAll('.menu button'),pages=document.querySelectorAll('section');
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((t,j)=>{t.classList.toggle('on',i===j);pages[j].classList.toggle('on',i===j)});$('pill').style.transform=`translateX(${i*100}%)`});
+draw();
+</script>
+</body>
+</html>
